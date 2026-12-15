@@ -1,44 +1,46 @@
-# filename: generate_3yr_stats.py
+"""Create a deterministic fictional three-season lineup without network access."""
+
+import csv
+from pathlib import Path
+from random import Random
+
+DATA_FILE = Path(__file__).with_name("nl_west_2022_2024_stats.csv")
+TEAMS = ("Dodgers", "Padres", "Giants", "DBacks", "Rockies")
+SEASONS = (2022, 2023, 2024)
+COLUMNS = ("Season", "Team", "Order", "Player", "AB", "H", "BB", "2B", "3B", "HR", "WAR")
 
 
-import pandas as pd
-from pybaseball import batting_stats
+def generate_rows():
+    rng = Random(212)
+    lineup = [[f"P{team * 9 + slot:02d}" for slot in range(1, 10)]
+              for team in range(len(TEAMS))]
+    for year_index, season in enumerate(SEASONS):
+        if year_index:
+            # Rotate a single batting slot between teams each off-season.
+            slot = year_index - 1
+            previous = [players[slot] for players in lineup]
+            for team, players in enumerate(lineup):
+                players[slot] = previous[team - 1]
+        for team, players in zip(TEAMS, lineup):
+            for order, player in enumerate(players, start=1):
+                ab = rng.randint(400, 580)
+                hits = round(ab * rng.randint(205, 325) / 1000)
+                walks = rng.randint(25, 88)
+                doubles = rng.randint(14, 36)
+                triples = rng.randint(0, 6)
+                hr = rng.randint(4, min(42, hits - doubles - triples))
+                # WAR is a separate mock input, not a model of real player value.
+                war = rng.randint(-8, 59) / 10
+                yield season, team, order, player, ab, hits, walks, doubles, triples, hr, war
 
-# 対象選手リスト（チーム混合・姓名形式で統一）
-players = [
-    "Shohei Ohtani", "Freddie Freeman", "Mookie Betts", "Teoscar Hernandez", "Max Muncy",
-    "Will Smith", "Michael Conforto", "Gavin Lux", "Tommy Edman", "Luis Arraez",
-    "Fernando Tatis Jr.", "Jackson Merrill", "Manny Machado", "Jake Cronenworth",
-    "Xander Bogaerts", "Jason Heyward", "Gavin Sheets", "Elias Diaz"
-]
 
-# 対象年（2022～2024）
-years = st.multiselect("📅 比較する年度を選んでください", df["Season"].unique(), default=[2024])
-df_selected = df_selected[df_selected["Season"].isin(years)]
+def write_csv(path=DATA_FILE):
+    with path.open("w", encoding="utf-8", newline="") as output:
+        writer = csv.writer(output, lineterminator="\n")
+        writer.writerow(COLUMNS)
+        writer.writerows(generate_rows())
 
 
-# 全データをまとめて入れるリスト
-all_data = []
-
-for year in years:
-    print(f"{year}年のデータを取得中...")
-    stats = batting_stats(year)
-    stats["Season"] = year  # 年を追加
-
-    for player in players:
-        row = stats[stats["Name"] == player]
-        if not row.empty:
-            row["Name"] = player  # 名前統一
-            all_data.append(row)
-
-# 1つのDataFrameに統合
-df_all = pd.concat(all_data, ignore_index=True)
-
-# 必要な列だけ抽出（自由に変えてOK）
-columns = ["Season", "Name", "Team", "OPS", "AVG", "WAR", "HR"]
-df_final = df_all[columns]
-
-# CSVとして保存
-df_final.to_csv("player_3yr_stats.csv", index=False, encoding="utf-8-sig")
-
-print("✅ CSV出力完了: player_3yr_stats.csv")
+if __name__ == "__main__":
+    write_csv()
+    print(f"{DATA_FILE.name}: {len(SEASONS)} seasons, {len(TEAMS) * 9} players")
