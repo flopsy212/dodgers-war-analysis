@@ -3,11 +3,13 @@
 年度・打順・チームをそろえて、打線のどこに差があるかを調べる Streamlit アプリです。
 **選手と成績はすべて架空**です。5つのチーム名は比較用のラベルです。
 
-[アプリを開く](https://dodgers-war-analysis-n2ayxkwwwkftewh7crwyv4.streamlit.app/) · [サンプルCSV](nl_west_2022_2024_stats.csv) · [テスト](tests/test_dashboard.py)
+[公開デモを開く](https://dodgers-war-analysis-n2ayxkwwwkftewh7crwyv4.streamlit.app/) · [サンプルCSV](nl_west_2022_2024_stats.csv) · [指標の計算](lineup.py) · [画面テスト](tests/test_dashboard.py) · [実行手順](#ローカルで試す)
+
+![2024年の架空の打線を1番から9番まで比較。最高OPSはDodgersの7番P07で1.040。Padresの7番は0.642。](docs/baseball.png)
 
 - **入力**　2022〜2024年を想定した45人の打撃記録。1人1年につき1行、合計135行です。
 - **出力**　単年の選手ランキング、チームごとの平均線、打順別ヒートマップ、計算元の表を表示します。
-- **初期表示**　2024年の Dodgers と Padres は計18人。移籍者は2人、最高OPSは P07 の **1.040** です。
+- **デモで試す**　初期表示の18人から[移籍者に絞る](#比較例)と、前年と所属チームが異なる2人が残ります。
 
 ## ローカルで試す
 
@@ -60,3 +62,7 @@ Streamlit の AppTest で初期表示、チーム選択、4指標とグラフの
 旧データは選手行とランキングが混在し、対象年と再配布条件を特定できませんでした。
 現在のデモは同梱スクリプトだけで生成し、外部の成績表、選手名、画像を使いません。
 実際の戦力評価や移籍の効果測定には利用できません。
+
+---
+
+[作品一覧](https://github.com/flopsy212)　·　関連作品　[同じStreamlitで商談の受注率を比較する](https://github.com/flopsy212/crm-kpi-dashboard)
