@@ -3,9 +3,12 @@
 年度・打順・チームをそろえて、打線のどこに差があるかを調べる Streamlit アプリです。
 **選手と成績はすべて架空**です。5つのチーム名は比較用のラベルです。
 
-[公開デモを開く](https://dodgers-war-analysis-n2ayxkwwwkftewh7crwyv4.streamlit.app/) · [サンプルCSV](nl_west_2022_2024_stats.csv) · [指標の計算](lineup.py) · [画面テスト](tests/test_dashboard.py) · [実行手順](#ローカルで試す)
+[公開デモ](https://dodgers-war-analysis-n2ayxkwwwkftewh7crwyv4.streamlit.app/) · [CSV](nl_west_2022_2024_stats.csv) · [計算式](lineup.py) · [テスト](tests/test_dashboard.py) · [起動](#ローカルで試す)
 
-![2024年の架空の打線を1番から9番まで比較。最高OPSはDodgersの7番P07で1.040。Padresの7番は0.642。](docs/baseball.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/baseball-mobile.png">
+  <img src="docs/baseball.png" alt="2024年の架空の打線を1番から9番まで比較。最高OPSはDodgersの7番P07で1.040。Padresの7番は0.642。">
+</picture>
 
 - **入力**　2022〜2024年を想定した45人の打撃記録。1人1年につき1行、合計135行です。
 - **出力**　単年の選手ランキング、チームごとの平均線、打順別ヒートマップ、計算元の表を表示します。
